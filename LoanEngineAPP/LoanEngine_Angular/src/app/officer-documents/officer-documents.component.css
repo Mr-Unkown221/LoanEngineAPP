@@ -1,0 +1,144 @@
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+/* Error */
+.error-msg {
+  margin-bottom: 10px;
+  color: #c62828;
+  font-weight: 500;
+}
+
+/* Card */
+.table-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Table */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .data-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+/* Document type */
+.doc-type {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+/* Status badges */
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+  .status.pending {
+    background: #fff8e1;
+    color: #f9a825;
+  }
+
+  .status.approved {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .status.rejected {
+    background: #fdecea;
+    color: #c62828;
+  }
+
+/* Actions */
+.action-cell {
+  min-width: 200px;
+}
+
+.decision-btns {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+/* Buttons */
+.secondary-btn {
+  padding: 6px 10px;
+  margin-right: 4px;
+  border: none;
+  border-radius: 6px;
+  background: #0288d1;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+  .secondary-btn:hover {
+    background: #01579b;
+  }
+
+.download-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #6a1b9a;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+  .download-btn:hover {
+    background: #4a148c;
+  }
+
+.approve-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+  .approve-btn:hover {
+    background: #1b5e20;
+  }
+
+.reject-btn {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #c62828;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+  .reject-btn:hover {
+    background: #8e0000;
+  }
+
+/* Empty */
+.empty-msg {
+  margin-top: 15px;
+  color: #777;
+  font-style: italic;
+}

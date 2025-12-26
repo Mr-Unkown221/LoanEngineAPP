@@ -1,0 +1,171 @@
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+
+.app-id-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fc;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+  .app-id-card input {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+
+
+.section-title {
+  margin-bottom: 10px;
+  color: #2a5298;
+}
+
+.upload-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+  .upload-card input[type="text"],
+  .upload-card input[type="number"] {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+
+.divider {
+  margin: 20px 0;
+}
+
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+  .doc-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .doc-table tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+.doc-type {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+  .status.pending {
+    background: #fff8e1;
+    color: #f9a825;
+  }
+
+  .status.verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .status.rejected {
+    background: #fdecea;
+    color: #c62828;
+  }
+
+/* Buttons */
+.primary-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1e3c72;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .primary-btn:hover {
+    background: #16305f;
+  }
+
+.success-btn {
+  width: fit-content;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .success-btn:hover {
+    background: #1b5e20;
+  }
+
+.secondary-btn {
+  padding: 5px 10px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #0288d1;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .secondary-btn:hover {
+    background: #01579b;
+  }
+
+.download-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #6a1b9a;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .download-btn:hover {
+    background: #4a148c;
+  }
+
+.error-msg {
+  color: #c62828;
+  margin-bottom: 10px;
+}
+
+.empty-msg {
+  margin-top: 20px;
+  color: #777;
+  font-style: italic;
+}

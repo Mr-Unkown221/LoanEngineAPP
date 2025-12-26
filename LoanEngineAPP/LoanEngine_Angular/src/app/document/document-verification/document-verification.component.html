@@ -1,0 +1,60 @@
+<h2 class="page-title">📄 Document Verification</h2>
+
+<div class="search-card">
+  <label>Application ID</label>
+  <input type="number"
+         [(ngModel)]="applicationId"
+         placeholder="Enter Application ID">
+
+  <button class="load-btn" (click)="loadDocuments()">
+    Load Documents
+  </button>
+</div>
+
+<hr class="divider">
+
+<table class="doc-table" *ngIf="documents.length > 0">
+  <thead>
+    <tr>
+      <th>Document Type</th>
+      <th>Status</th>
+      <th>Coverage Months</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let d of documents">
+      <td class="doc-type">{{ d.documentType }}</td>
+
+      <td>
+        <span class="status"
+              [ngClass]="{
+            'verified': d.status === 'Verified',
+            'rejected': d.status === 'Rejected',
+            'pending': d.status === 'Pending'
+          }">
+          {{ d.status }}
+        </span>
+      </td>
+
+      <td>{{ d.coverageMonths }}</td>
+
+      <td>
+        <button class="verify-btn"
+                (click)="updateStatus(d.documentId, 'Verified')">
+          Verify
+        </button>
+
+        <button class="reject-btn"
+                (click)="updateStatus(d.documentId, 'Rejected')">
+          Reject
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="empty-msg" *ngIf="documents.length === 0">
+  📭 No documents found.
+</p>

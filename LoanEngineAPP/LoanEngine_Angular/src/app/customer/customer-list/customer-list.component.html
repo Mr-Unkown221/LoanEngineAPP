@@ -1,0 +1,46 @@
+<h2 class="page-title">👥 Customers</h2>
+
+<div class="table-container">
+  <table class="customer-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Employment</th>
+        <th>Income (₹)</th>
+        <th>City Tier</th>
+        <th>Existing Loan</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let c of customers">
+        <td>{{ c.customerId }}</td>
+        <td class="name">{{ c.name }}</td>
+        <td>{{ c.dateOfBirth | date:'shortDate' }}</td>
+        <td>
+          <span class="badge employment">
+            {{ c.employmentType }}
+          </span>
+        </td>
+        <td>{{ c.monthlyIncome | number }}</td>
+        <td>
+          <span class="badge tier">
+            {{ c.cityTier }}
+          </span>
+        </td>
+        <td>
+          <span class="badge"
+                [ngClass]="c.existingLoanObligation > 0 ? 'danger' : 'success'">
+            {{ c.existingLoanObligation }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p class="empty-msg" *ngIf="customers.length === 0">
+  🚫 No customers found.
+</p>

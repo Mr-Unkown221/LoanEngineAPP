@@ -1,0 +1,117 @@
+<h2 class="page-title">📄 Loan Application Details</h2>
+
+
+<div class="search-card">
+  <label>Application ID</label>
+  <input type="number" [(ngModel)]="applicationId">
+  <button class="primary-btn" (click)="loadApplication()">Load</button>
+</div>
+
+<hr class="divider">
+
+<div *ngIf="application" class="details-container">
+
+
+  <div class="status-card">
+    <h3>
+      Status:
+      <span class="status"
+            [ngClass]="{
+          'approved': application.status === 'Approved',
+          'rejected': application.status === 'Rejected',
+          'pending': application.status === 'Pending'
+        }">
+        {{ application.status }}
+      </span>
+    </h3>
+
+    <p><b>Final Interest Rate:</b> {{ application.finalInterestRate }}</p>
+    <p *ngIf="application.rejectionReason">
+      <b>Rejection Reason:</b> {{ application.rejectionReason }}
+    </p>
+  </div>
+
+
+  <div class="info-card">
+    <h4>👤 Customer</h4>
+    <p>
+      {{ application.customer.name }}
+      <span class="muted">
+        ({{ application.customer.employmentType }})
+      </span>
+    </p>
+  </div>
+
+  <div class="info-card">
+    <h4>💼 Loan Product</h4>
+    <p>
+      {{ application.product.name }}
+      <span class="muted">
+        - {{ application.product.segment }}
+      </span>
+    </p>
+  </div>
+
+ 
+  <div class="table-card">
+    <h4>📎 Documents</h4>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Coverage Months</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let d of application.documents">
+          <td>{{ d.documentType }}</td>
+          <td>
+            <span class="status"
+                  [ngClass]="{
+                'approved': d.status === 'Verified',
+                'rejected': d.status === 'Rejected',
+                'pending': d.status === 'Pending'
+              }">
+              {{ d.status }}
+            </span>
+          </td>
+          <td>{{ d.coverageMonths }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-card">
+    <h4>🧠 Rule Audits</h4>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Rule</th>
+          <th>Outcome</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let r of audits">
+          <td>{{ r.ruleName }}</td>
+          <td>
+            <span class="status"
+                  [ngClass]="{
+                'approved': r.outcome === 'Pass',
+                'rejected': r.outcome === 'Fail'
+              }">
+              {{ r.outcome }}
+            </span>
+          </td>
+          <td>{{ r.message }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

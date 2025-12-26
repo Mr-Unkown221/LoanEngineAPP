@@ -1,0 +1,39 @@
+<h2 class="page-title">💼 Loan Products</h2>
+
+<div class="table-card">
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Min Amount</th>
+        <th>Max Amount</th>
+        <th>Base Interest %</th>
+        <th>Max Tenure (Months)</th>
+        <th>Segment</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.productId }}</td>
+        <td class="product-name">{{ p.name }}</td>
+        <td>{{ p.minAmount }}</td>
+        <td>{{ p.maxAmount }}</td>
+        <td>{{ p.baseInterestRate }}</td>
+        <td>{{ p.maxTenureMonths }}</td>
+        <td>
+          <span class="segment">
+            {{ p.segment }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty-msg" *ngIf="products.length === 0">
+    📭 No loan products found.
+  </p>
+
+</div>

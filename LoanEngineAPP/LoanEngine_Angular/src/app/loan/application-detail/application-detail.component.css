@@ -1,0 +1,109 @@
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+
+.search-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fc;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+  .search-card input {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+.primary-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1e3c72;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .primary-btn:hover {
+    background: #16305f;
+  }
+
+.divider {
+  margin: 20px 0;
+}
+
+
+.details-container {
+  display: grid;
+  gap: 15px;
+}
+
+
+.status-card,
+.info-card,
+.table-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+  .info-card h4,
+  .table-card h4 {
+    margin-bottom: 8px;
+    color: #2a5298;
+  }
+
+.muted {
+  color: #777;
+}
+
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .data-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 10px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+  .status.pending {
+    background: #fff8e1;
+    color: #f9a825;
+  }
+
+  .status.approved {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .status.rejected {
+    background: #fdecea;
+    color: #c62828;
+  }

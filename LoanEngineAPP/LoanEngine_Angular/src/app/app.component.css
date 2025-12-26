@@ -1,0 +1,76 @@
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Left */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  margin-right: 10px;
+}
+
+/* Links */
+.nav-left a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+  .nav-left a:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+.active-link {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+/* Right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.role-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.logout-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #c62828;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+  .logout-btn:hover {
+    background: #8e0000;
+  }
+
+.content {
+  padding: 20px;
+}

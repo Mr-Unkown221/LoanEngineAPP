@@ -1,0 +1,89 @@
+<h2 class="page-title">⚖️ Loan Decisions</h2>
+
+
+<div class="table-card">
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Application ID</th>
+        <th>Customer ID</th>
+        <th>Product ID</th>
+        <th>Amount</th>
+        <th>Tenure</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let app of applications">
+        <td>{{ app.applicationId }}</td>
+        <td>{{ app.customerId }}</td>
+        <td>{{ app.productId }}</td>
+        <td>{{ app.appliedAmount }}</td>
+        <td>{{ app.tenureMonths }}</td>
+        <td>
+          <span class="status"
+                [ngClass]="{
+              'approved': app.status === 'Approved',
+              'rejected': app.status === 'Rejected',
+              'pending': app.status === 'Pending' || app.status === 'ManualReview'
+            }">
+            {{ app.status }}
+          </span>
+        </td>
+        <td>
+          <button class="secondary-btn"
+                  (click)="selectApplication(app)">
+            Select
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty-msg" *ngIf="applications.length === 0">
+    📭 No loan applications found.
+  </p>
+
+</div>
+
+<hr class="divider">
+
+
+<div *ngIf="selectedApplication" class="decision-card">
+
+  <h3 class="section-title">
+    Decision for Application ID:
+    {{ selectedApplication.applicationId }}
+  </h3>
+
+  <div class="form-group">
+    <label>Status</label>
+    <select [(ngModel)]="decision.status">
+      <option value="Approved">Approved</option>
+      <option value="Rejected">Rejected</option>
+      <option value="ManualReview">Manual Review</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Final Interest Rate</label>
+    <input type="number" [(ngModel)]="decision.finalInterestRate">
+  </div>
+
+  <div class="form-group">
+    <label>Rejection Reason</label>
+    <input type="text" [(ngModel)]="decision.rejectionReason">
+  </div>
+
+  <button class="primary-btn"
+          (click)="submitDecision()">
+    Submit Decision
+  </button>
+</div>
+
+<p class="empty-msg" *ngIf="!selectedApplication">
+  👆 Select an application to make a decision.
+</p>

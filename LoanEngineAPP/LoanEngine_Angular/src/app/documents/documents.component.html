@@ -1,0 +1,105 @@
+<h2 class="page-title">📤 Upload Documents</h2>
+
+
+<div class="app-id-card">
+  <label><b>Application ID</b></label>
+  <input type="number"
+         [(ngModel)]="applicationId"
+         placeholder="Enter Application ID">
+
+  <button class="primary-btn" (click)="loadDocuments()">
+    Load Documents
+  </button>
+</div>
+
+<hr class="divider">
+
+<div *ngIf="applicationId">
+
+  <h3 class="section-title">
+    Documents for Application ID: {{ applicationId }}
+  </h3>
+
+  <div class="upload-card">
+
+    <label>Document Type</label>
+    <input type="text"
+           [(ngModel)]="newDocument.documentType"
+           placeholder="Aadhar / Salary Slip / Bank Statement">
+
+    <label>Coverage Months</label>
+    <input type="number"
+           [(ngModel)]="newDocument.coverageMonths"
+           min="1">
+
+    <label>Upload File (PDF / Image)</label>
+    <input type="file"
+           accept=".pdf,image/*"
+           (change)="onFileSelected($event)">
+
+    <button class="success-btn" (click)="addDocument()">
+      Upload Document
+    </button>
+  </div>
+
+  <hr class="divider">
+
+ 
+  <p class="error-msg" *ngIf="message">
+    {{ message }}
+  </p>
+
+  <table class="doc-table"
+         *ngIf="documents.length > 0">
+
+    <thead>
+      <tr>
+        <th>Document ID</th>
+        <th>Document Type</th>
+        <th>Status</th>
+        <th>Coverage Months</th>
+        <th>Uploaded On</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of documents">
+        <td>{{ d.documentId }}</td>
+        <td class="doc-type">{{ d.documentType }}</td>
+
+        <td>
+          <span class="status"
+                [ngClass]="{
+              'pending': d.status === 'Pending',
+              'verified': d.status === 'Verified',
+              'rejected': d.status === 'Rejected'
+            }">
+            {{ d.status }}
+          </span>
+        </td>
+
+        <td>{{ d.coverageMonths }}</td>
+        <td>{{ d.uploadedOn | date:'short' }}</td>
+
+        <td>
+          <button class="secondary-btn"
+                  (click)="previewDocument(d.documentId)">
+            Preview
+          </button>
+
+          <button class="download-btn"
+                  (click)="downloadDocument(d.documentId)">
+            Download
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty-msg"
+     *ngIf="documents.length === 0 && !message">
+    📄 No documents found for this application.
+  </p>
+
+</div>

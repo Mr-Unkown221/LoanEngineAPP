@@ -1,0 +1,72 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="brand">🏦 Loan Engine</span>
+
+
+    <a *ngIf="role === 'Admin' || role === 'LoanOfficer'"
+       routerLink="/customers"
+       routerLinkActive="active-link">
+      Customers
+    </a>
+
+
+    <a *ngIf="role"
+       routerLink="/loan-products"
+       routerLinkActive="active-link">
+      Loan Products
+    </a>
+
+
+    <a *ngIf="role === 'Customer'"
+       routerLink="/apply-loan"
+       routerLinkActive="active-link">
+      Apply Loan
+    </a>
+
+    <a *ngIf="role === 'Customer'"
+       routerLink="/loan-status"
+       routerLinkActive="active-link">
+      Loan Status
+    </a>
+
+    <a *ngIf="role === 'Customer'"
+       routerLink="/documents/1"
+       routerLinkActive="active-link">
+      Upload Documents
+    </a>
+
+   
+    <a *ngIf="role === 'LoanOfficer'"
+       routerLink="/officer-documents"
+       routerLinkActive="active-link">
+      Approve Documents
+    </a>
+
+    <a *ngIf="role === 'Admin' || role === 'LoanOfficer'"
+       routerLink="/decisions"
+       routerLinkActive="active-link">
+      Decisions
+    </a>
+
+   
+    <a *ngIf="role === 'Compliance'"
+       routerLink="/application"
+       routerLinkActive="active-link">
+      Rule Audits
+    </a>
+  </div>
+
+  <div class="nav-right">
+    <span class="role-badge" *ngIf="role">
+      {{ role }}
+    </span>
+
+    <button *ngIf="role" class="logout-btn" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</nav>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

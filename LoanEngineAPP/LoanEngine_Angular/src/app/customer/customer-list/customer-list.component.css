@@ -1,0 +1,79 @@
+
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+.table-container {
+  overflow-x: auto;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.customer-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+  .customer-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+  }
+
+  .customer-table th,
+  .customer-table td {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .customer-table tbody tr {
+    transition: background 0.2s ease;
+    cursor: pointer;
+  }
+
+    .customer-table tbody tr:hover {
+      background: #f5f9ff;
+    }
+
+  .customer-table td.name {
+    font-weight: 600;
+    color: #2a5298;
+  }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.employment {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.tier {
+  background: #ede7f6;
+  color: #512da8;
+}
+
+.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.danger {
+  background: #fdecea;
+  color: #c62828;
+}
+
+.empty-msg {
+  margin-top: 20px;
+  color: #777;
+  font-style: italic;
+}
+

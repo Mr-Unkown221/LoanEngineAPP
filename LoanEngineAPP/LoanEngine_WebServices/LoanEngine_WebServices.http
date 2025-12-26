@@ -1,0 +1,6 @@
+@LoanEngine_WebServices_HostAddress = http://localhost:5238
+
+GET {{LoanEngine_WebServices_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

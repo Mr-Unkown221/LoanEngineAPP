@@ -1,0 +1,133 @@
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+/* Search Card */
+.search-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8f9fc;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+  .search-card label {
+    font-weight: 500;
+  }
+
+  .search-card input {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+
+.load-btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1e3c72;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .load-btn:hover {
+    background: #16305f;
+  }
+
+.divider {
+  margin: 20px 0;
+}
+
+/* Table */
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+  .doc-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+  }
+
+  .doc-table th,
+  .doc-table td {
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .doc-table tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+.doc-type {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+/* Status Badges */
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+  .status.pending {
+    background: #fff8e1;
+    color: #f9a825;
+  }
+
+  .status.verified {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  .status.rejected {
+    background: #fdecea;
+    color: #c62828;
+  }
+
+/* Action Buttons */
+.verify-btn {
+  padding: 5px 10px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #2e7d32;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .verify-btn:hover {
+    background: #1b5e20;
+  }
+
+.reject-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #c62828;
+  color: #fff;
+  cursor: pointer;
+}
+
+  .reject-btn:hover {
+    background: #8e0000;
+  }
+
+/* Empty Message */
+.empty-msg {
+  margin-top: 20px;
+  color: #777;
+  font-style: italic;
+}

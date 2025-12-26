@@ -1,0 +1,64 @@
+<h2 class="page-title">📊 Loan Status</h2>
+
+
+<div class="filter-card">
+
+  <label><b>Select Customer</b></label>
+
+  <select [(ngModel)]="selectedCustomerId">
+    <option value="">-- Select Customer --</option>
+    <option *ngFor="let c of customers" [value]="c.customerId">
+      {{ c.customerId }} - {{ c.name }}
+    </option>
+  </select>
+
+  <button class="primary-btn" (click)="viewLoanStatus()">
+    View Loan Status
+  </button>
+
+</div>
+
+<hr class="divider">
+
+
+
+<div class="table-card" *ngIf="showTable">
+
+  <table class="data-table" *ngIf="applications.length > 0">
+    <thead>
+      <tr>
+        <th>Application ID</th>
+        <th>Customer ID</th>
+        <th>Product ID</th>
+        <th>Amount</th>
+        <th>Tenure</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let app of applications">
+        <td>{{ app.applicationId }}</td>
+        <td>{{ app.customerId }}</td>
+        <td>{{ app.productId }}</td>
+        <td>{{ app.appliedAmount }}</td>
+        <td>{{ app.tenureMonths }}</td>
+        <td>
+          <span class="status"
+                [ngClass]="{
+              'approved': app.status === 'Approved',
+              'rejected': app.status === 'Rejected',
+              'pending': app.status === 'Pending' || app.status === 'ManualReview'
+            }">
+            {{ app.status }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty-msg" *ngIf="applications.length === 0">
+    📭 No loan applications found for this customer.
+  </p>
+
+</div>

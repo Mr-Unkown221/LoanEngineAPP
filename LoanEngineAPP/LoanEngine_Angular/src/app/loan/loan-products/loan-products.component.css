@@ -1,0 +1,58 @@
+.page-title {
+  margin-bottom: 15px;
+  color: #1e3c72;
+  font-weight: 600;
+}
+
+
+.table-card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .data-table thead {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #ffffff;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 12px;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .data-table tbody tr:hover {
+    background: #f5f9ff;
+  }
+
+
+.product-name {
+  font-weight: 600;
+  color: #2a5298;
+}
+
+
+.segment {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #ede7f6;
+  color: #512da8;
+}
+
+
+.empty-msg {
+  margin-top: 15px;
+  color: #777;
+  font-style: italic;
+}

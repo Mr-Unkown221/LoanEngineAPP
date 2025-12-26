@@ -1,0 +1,77 @@
+<h2 class="page-title">🧾 Loan Officer – Document Approval</h2>
+
+<p class="error-msg" *ngIf="message">
+  {{ message }}
+</p>
+
+<div class="table-card">
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Application ID</th>
+        <th>Document ID</th>
+        <th>Document Type</th>
+        <th>Status</th>
+        <th>Coverage Months</th>
+        <th>Uploaded On</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let d of documents">
+        <td>{{ d.applicationId }}</td>
+        <td>{{ d.documentId }}</td>
+        <td class="doc-type">{{ d.documentType }}</td>
+
+        <td>
+          <span class="status"
+                [ngClass]="{
+              'pending': d.status === 'Pending',
+              'approved': d.status === 'Verified',
+              'rejected': d.status === 'Rejected'
+            }">
+            {{ d.status }}
+          </span>
+        </td>
+
+        <td>{{ d.coverageMonths }}</td>
+        <td>{{ d.uploadedOn | date:'short' }}</td>
+
+        <td class="action-cell">
+
+          <!-- PREVIEW & DOWNLOAD -->
+          <button class="secondary-btn"
+                  (click)="previewDocument(d.documentId)">
+            Preview
+          </button>
+
+          <button class="download-btn"
+                  (click)="downloadDocument(d.documentId)">
+            Download
+          </button>
+
+          <!-- APPROVE / REJECT -->
+          <div class="decision-btns" *ngIf="d.status === 'Pending'">
+            <button class="approve-btn"
+                    (click)="updateStatus(d.documentId, 'Verified')">
+              Approve
+            </button>
+
+            <button class="reject-btn"
+                    (click)="updateStatus(d.documentId, 'Rejected')">
+              Reject
+            </button>
+          </div>
+
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="empty-msg" *ngIf="documents.length === 0">
+    📭 No documents found.
+  </p>
+
+</div>
